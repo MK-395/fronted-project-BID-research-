@@ -15,9 +15,19 @@ const userSchema = mongoose.Schema({
         type: String,
         required: true,
     },
+    role: {
+        type: String,
+        enum: ['admin', 'author'],
+        default: 'author',
+    },
     isAdmin: {
         type: Boolean,
         default: false,
+    },
+    status: {
+        type: String,
+        enum: ['active', 'inactive'],
+        default: 'active',
     },
 }, {
     timestamps: true,

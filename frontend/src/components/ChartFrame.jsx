@@ -3,24 +3,24 @@ import { createPortal } from "react-dom";
 import { Download, Maximize2, X } from "lucide-react";
 import { LineChart, Line, BarChart, Bar, ScatterChart, Scatter, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from "recharts";
 
-export function ChartFrame({ data, type = "line", title, xKey = "x", yKey = "y", yKey2 }) {
+export function ChartFrame({ data, type = "line", title, xKey = "x", yKey = "y", yKey2, xLabel, yLabel }) {
   const [isFullscreen, setIsFullscreen] = useState(false);
   // local selection so user can change chart type at runtime
   const [selectedType, setSelectedType] = useState(type);
 
   // keep local selection in sync if caller changes `type` prop
   useEffect(() => setSelectedType(type), [type]);
-  
+
   const renderChart = () => {
     if (!data || data.length === 0) {
       return (
-        <div style={{ 
-          display: 'flex', 
-          alignItems: 'center', 
-          justifyContent: 'center', 
-          height: '100%', 
+        <div style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          height: '100%',
           minHeight: '300px',
-          color: '#5a6c7d' 
+          color: '#5a6c7d'
         }}>
           No data available
         </div>
@@ -38,17 +38,25 @@ export function ChartFrame({ data, type = "line", title, xKey = "x", yKey = "y",
           <ResponsiveContainer width="100%" height="100%" minHeight={300}>
             <BarChart {...commonProps}>
               <CartesianGrid strokeDasharray="3 3" stroke="#e0e0e0" />
-              <XAxis dataKey={Object.keys(data[0])[0]} stroke="#5a6c7d" style={{ fontSize: '14px' }} />
-              <YAxis stroke="#5a6c7d" style={{ fontSize: '14px' }} />
-              <Tooltip 
-                contentStyle={{ 
-                  backgroundColor: "white", 
+              <XAxis
+                dataKey={Object.keys(data[0])[0]}
+                stroke="#5a6c7d"
+                style={{ fontSize: '14px' }}
+                label={{ value: xLabel || Object.keys(data[0])[0], position: 'insideBottom', offset: -5, style: { fontSize: '14px', fontWeight: 600, fill: '#2c3e50' } }}
+              />
+              <YAxis
+                stroke="#5a6c7d"
+                style={{ fontSize: '14px' }}
+                label={{ value: yLabel || Object.keys(data[0])[1], angle: -90, position: 'insideLeft', style: { fontSize: '14px', fontWeight: 600, fill: '#2c3e50', textAnchor: 'middle' } }}
+              />
+              <Tooltip
+                contentStyle={{
+                  backgroundColor: "white",
                   border: "2px solid #66BB6A",
                   borderRadius: "8px",
                   boxShadow: "0 4px 12px rgba(0,0,0,0.1)"
-                }} 
+                }}
               />
-              <Legend wrapperStyle={{ fontSize: '14px' }} />
               <Bar dataKey={Object.keys(data[0])[1]} fill="#66BB6A" radius={[8, 8, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
@@ -59,15 +67,25 @@ export function ChartFrame({ data, type = "line", title, xKey = "x", yKey = "y",
           <ResponsiveContainer width="100%" height="100%" minHeight={300}>
             <ScatterChart {...commonProps}>
               <CartesianGrid strokeDasharray="3 3" stroke="#e0e0e0" />
-              <XAxis dataKey={Object.keys(data[0])[0]} stroke="#5a6c7d" style={{ fontSize: '14px' }} />
-              <YAxis dataKey={Object.keys(data[0])[1]} stroke="#5a6c7d" style={{ fontSize: '14px' }} />
-              <Tooltip 
-                contentStyle={{ 
-                  backgroundColor: "white", 
+              <XAxis
+                dataKey={Object.keys(data[0])[0]}
+                stroke="#5a6c7d"
+                style={{ fontSize: '14px' }}
+                label={{ value: xLabel || Object.keys(data[0])[0], position: 'insideBottom', offset: -5, style: { fontSize: '14px', fontWeight: 600, fill: '#2c3e50' } }}
+              />
+              <YAxis
+                dataKey={Object.keys(data[0])[1]}
+                stroke="#5a6c7d"
+                style={{ fontSize: '14px' }}
+                label={{ value: yLabel || Object.keys(data[0])[1], angle: -90, position: 'insideLeft', style: { fontSize: '14px', fontWeight: 600, fill: '#2c3e50', textAnchor: 'middle' } }}
+              />
+              <Tooltip
+                contentStyle={{
+                  backgroundColor: "white",
                   border: "2px solid #66BB6A",
                   borderRadius: "8px",
                   boxShadow: "0 4px 12px rgba(0,0,0,0.1)"
-                }} 
+                }}
               />
               <Scatter name="Data Points" data={data} fill="#66BB6A" />
             </ScatterChart>
@@ -79,22 +97,30 @@ export function ChartFrame({ data, type = "line", title, xKey = "x", yKey = "y",
         const keys = Object.keys(data[0]);
         const dataKey1 = keys[1];
         const dataKey2 = keys[2];
-        
+
         return (
           <ResponsiveContainer width="100%" height="100%" minHeight={300}>
             <LineChart {...commonProps}>
               <CartesianGrid strokeDasharray="3 3" stroke="#e0e0e0" />
-              <XAxis dataKey={keys[0]} stroke="#5a6c7d" style={{ fontSize: '14px' }} />
-              <YAxis stroke="#5a6c7d" style={{ fontSize: '14px' }} />
-              <Tooltip 
-                contentStyle={{ 
-                  backgroundColor: "white", 
+              <XAxis
+                dataKey={keys[0]}
+                stroke="#5a6c7d"
+                style={{ fontSize: '14px' }}
+                label={{ value: xLabel || keys[0], position: 'insideBottom', offset: -5, style: { fontSize: '14px', fontWeight: 600, fill: '#2c3e50' } }}
+              />
+              <YAxis
+                stroke="#5a6c7d"
+                style={{ fontSize: '14px' }}
+                label={{ value: yLabel || (dataKey1 || 'Value'), angle: -90, position: 'insideLeft', style: { fontSize: '14px', fontWeight: 600, fill: '#2c3e50', textAnchor: 'middle' } }}
+              />
+              <Tooltip
+                contentStyle={{
+                  backgroundColor: "white",
                   border: "2px solid #66BB6A",
                   borderRadius: "8px",
                   boxShadow: "0 4px 12px rgba(0,0,0,0.1)"
-                }} 
+                }}
               />
-              <Legend wrapperStyle={{ fontSize: '14px' }} />
               <Line type="monotone" dataKey={dataKey1} stroke="#66BB6A" strokeWidth={3} dot={{ fill: "#66BB6A", r: 5 }} />
               {dataKey2 && <Line type="monotone" dataKey={dataKey2} stroke="#2E7D32" strokeWidth={3} dot={{ fill: "#2E7D32", r: 5 }} />}
             </LineChart>
@@ -104,6 +130,7 @@ export function ChartFrame({ data, type = "line", title, xKey = "x", yKey = "y",
   };
 
   const chartRef = useRef(null);
+  const captureRef = useRef(null);
 
   useEffect(() => {
     if (!isFullscreen) return;
@@ -129,78 +156,133 @@ export function ChartFrame({ data, type = "line", title, xKey = "x", yKey = "y",
 
   const chartContent = (
     <div
-      className={isFullscreen ? "bg-white rounded-xl p-6 shadow-2xl flex flex-col" : "bg-white rounded-xl p-5 transition-all"}
+      className={isFullscreen ? "bg-white rounded-xl p-6 shadow-2xl flex flex-col" : "bg-white rounded-xl transition-all"}
       style={
         isFullscreen
           ? { width: '90vw', height: '90vh', maxHeight: '90vh' }
           : {
-              width: '100%',
-              // stronger card look to make the chart feel more like a card
-              border: '1px solid var(--light-mint, #C8E6C9)',
-              /* softer, lighter card shadow for a polished look */
-              boxShadow: '0 2px 10px rgba(0,0,0,0.06)',
-              background: 'linear-gradient(180deg, rgba(255,255,255,0.98), rgba(255,255,255,0.99))',
-            }
+            width: '100%',
+            border: '2px solid #C8E6C9',
+            boxShadow: '0 2px 12px rgba(0,0,0,0.08)',
+            background: '#ffffff',
+            padding: '24px',
+          }
       }
     >
       {/* Header */}
       <div
-        className="mb-6 pb-4"
         style={{
           display: 'flex',
-          alignItems: 'flex-start',
-          justifyContent: 'space-between',
-          gap: 12,
+          flexDirection: 'column',
+          gap: '18px',
           flexShrink: 0,
-          borderBottom: '2px solid var(--green-lighter, #E8F5E9)',
-          paddingBottom: 14,
+          paddingBottom: '24px',
+          marginBottom: '20px',
+          borderBottom: '2px solid #E8E8E8'
         }}
       >
-        <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
+        {/* Title Section */}
+        <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
           {/* decorative accent */}
-          <div style={{ width: 6, height: 40, background: 'linear-gradient(180deg,var(--deep-forest,#2E7D32),var(--forest-dark,#1B5E20))', borderRadius: 6 }} />
-          <div>
-            <h3 className="text-[#2c3e50] mb-1" style={{ fontSize: '1.125rem', fontWeight: 700, lineHeight: 1.2 }}>{title}</h3>
-            <p className="text-sm text-[#5a6c7d]" style={{ marginTop: 2 }}>Interactive data visualization</p>
+          <div style={{ width: 5, height: 48, background: 'linear-gradient(180deg,var(--deep-forest,#2E7D32),var(--forest-dark,#1B5E20))', borderRadius: 4, flexShrink: 0 }} />
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <h3 className="text-[#2c3e50]" style={{
+              fontSize: '1.25rem',
+              fontWeight: 700,
+              lineHeight: 1.3,
+              marginBottom: 6,
+              wordBreak: 'break-word'
+            }}>
+              {title}
+            </h3>
+            <p className="text-sm text-[#5a6c7d]" style={{ margin: 0 }}>Interactive data visualization</p>
           </div>
         </div>
-        <div className="flex gap-2" style={{ alignItems: 'flex-start' }}>
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 6 }}>
-            <span style={{ color: '#4b5563', fontSize: 13, fontWeight: 400 }}>Chart type</span>
-            {/* chart type selector (line / bar / scatter) */}
-          </div>
-          <label htmlFor="chart-type-select" style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
-            <span className="sr-only">Chart type</span>
+
+        {/* Controls Section */}
+        <div style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: '16px',
+          paddingTop: '20px',
+          borderTop: '1px solid #EFEFEF'
+        }}>
+          {/* Chart Type Selector */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <label htmlFor="chart-type-select" style={{
+              fontSize: 14,
+              fontWeight: 500,
+              color: '#5a6c7d',
+              whiteSpace: 'nowrap'
+            }}>
+              Chart type:
+            </label>
             <select
               id="chart-type-select"
               value={selectedType}
               onChange={(e) => setSelectedType(e.target.value)}
               style={{
-                height: 36,
+                height: 38,
                 borderRadius: 8,
-                padding: '6px 10px',
-                border: '1px solid #e0e0e0',
+                padding: '8px 12px',
+                border: '1.5px solid #e0e0e0',
                 background: '#fff',
                 color: '#2c3e50',
                 fontSize: 14,
+                fontWeight: 500,
                 cursor: 'pointer',
+                minWidth: '120px',
+                transition: 'all 0.2s ease',
               }}
+              onMouseOver={(e) => e.target.style.borderColor = '#66BB6A'}
+              onMouseOut={(e) => e.target.style.borderColor = '#e0e0e0'}
               aria-label="Select chart type"
             >
-              <option value="line">Line</option>
-              <option value="bar">Bar</option>
-              <option value="scatter">Scatter</option>
+              <option value="line">Line Chart</option>
+              <option value="bar">Bar Chart</option>
+              <option value="scatter">Scatter Plot</option>
             </select>
-          </label>
-          <button 
+          </div>
+
+          {/* Fullscreen Button */}
+          <button
             onClick={() => setIsFullscreen(!isFullscreen)}
-            className="p-2.5 hover:bg-[#E8F5E9] rounded-lg transition-all group border border-[#e0e0e0] hover:border-[#66BB6A]"
+            style={{
+              height: 38,
+              padding: '0 16px',
+              display: 'flex',
+              alignItems: 'center',
+              gap: 8,
+              background: '#F1F8F4',
+              border: '1.5px solid #C8E6C9',
+              borderRadius: 8,
+              cursor: 'pointer',
+              transition: 'all 0.2s ease',
+              fontSize: 14,
+              fontWeight: 500,
+              color: '#2E7D32',
+            }}
+            onMouseOver={(e) => {
+              e.currentTarget.style.background = '#E8F5E9';
+              e.currentTarget.style.borderColor = '#66BB6A';
+            }}
+            onMouseOut={(e) => {
+              e.currentTarget.style.background = '#F1F8F4';
+              e.currentTarget.style.borderColor = '#C8E6C9';
+            }}
             title={isFullscreen ? "Exit fullscreen" : "View fullscreen"}
           >
             {isFullscreen ? (
-              <X className="w-4 h-4 text-[#5a6c7d] group-hover:text-[#2E7D32]" />
+              <>
+                <X className="w-4 h-4" />
+                <span>Exit</span>
+              </>
             ) : (
-              <Maximize2 className="w-4 h-4 text-[#5a6c7d] group-hover:text-[#2E7D32]" />
+              <>
+                <Maximize2 className="w-4 h-4" />
+                <span>Fullscreen</span>
+              </>
             )}
           </button>
         </div>
@@ -208,74 +290,145 @@ export function ChartFrame({ data, type = "line", title, xKey = "x", yKey = "y",
 
       {/* Chart */}
       <div
-        style={{ 
-          width: '100%', 
-          height: isFullscreen ? 'calc(90vh - 240px)' : '400px', 
-          minHeight: isFullscreen ? '400px' : '300px',
+        ref={captureRef}
+        style={{
+          width: '100%',
+          height: isFullscreen ? 'calc(90vh - 240px)' : '420px',
+          minHeight: isFullscreen ? '400px' : '320px',
           flex: isFullscreen ? '1 1 auto' : 'none',
-          position: 'relative'
-        }} 
-        className="mb-6 bg-white rounded-lg p-4"
+          position: 'relative',
+          marginBottom: '24px',
+          padding: '20px',
+          border: '1px solid #E8E8E8',
+          borderRadius: '12px',
+          background: '#FAFAFA'
+        }}
       >
         {renderChart()}
       </div>
 
       {/* Download Buttons */}
       <div
-        className="flex gap-5 pt-4 border-t-2 border-[#E8F5E9]"
         style={{
           flexShrink: 0,
-          // enforce layout and gap in case utility classes are not applied
           display: 'flex',
           gap: '12px',
-          paddingTop: '16px',
-          borderTop: '2px solid #E8F5E9',
+          paddingTop: '24px',
+          borderTop: '2px solid #E8E8E8',
+          justifyContent: 'flex-start',
         }}
       >
         <button
-          // inline-flex + align-center ensures icon and text sit on the same baseline
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg hover:shadow-lg transition-all border-none"
+          onClick={() => {
+            // Download data as CSV
+            if (!data || data.length === 0) {
+              alert('No data to download');
+              return;
+            }
+
+            const headers = Object.keys(data[0]);
+            const csvContent = [
+              headers.join(','),
+              ...data.map(row => headers.map(h => JSON.stringify(row[h] ?? '')).join(','))
+            ].join('\n');
+
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            link.setAttribute('href', url);
+            link.setAttribute('download', `${title.replace(/[^a-z0-9]/gi, '_')}_data.csv`);
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+          }}
           style={{
             backgroundColor: '#2E7D32',
             color: '#ffffff',
             border: 'none',
             lineHeight: 1,
-            height: 36,
+            height: 42,
             display: 'inline-flex',
             alignItems: 'center',
             justifyContent: 'center',
-            boxShadow: '0 0 0 1px rgba(255,255,255,0.06) inset',
-            paddingLeft: 12,
-            paddingRight: 12,
+            gap: 8,
+            paddingLeft: 20,
+            paddingRight: 20,
+            borderRadius: 8,
+            fontSize: 14,
+            fontWeight: 500,
+            cursor: 'pointer',
+            transition: 'all 0.2s ease',
+            boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
+          }}
+          onMouseOver={(e) => {
+            e.currentTarget.style.backgroundColor = '#1B5E20';
+            e.currentTarget.style.boxShadow = '0 4px 8px rgba(0,0,0,0.15)';
+          }}
+          onMouseOut={(e) => {
+            e.currentTarget.style.backgroundColor = '#2E7D32';
+            e.currentTarget.style.boxShadow = '0 2px 4px rgba(0,0,0,0.1)';
           }}
           aria-label="Download data"
         >
-          <span style={{ display: 'inline-flex', alignItems: 'center', marginRight: 6 }}>
-            <Download className="w-4 h-4" style={{ display: 'inline-block', verticalAlign: 'middle' }} />
-          </span>
-          <span style={{ display: 'inline-block', verticalAlign: 'middle' }}>Download Data</span>
+          <Download className="w-4 h-4" />
+          <span>Download Data</span>
         </button>
         <button
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg hover:shadow-lg transition-all border-none"
+          onClick={() => {
+            // Download chart as image using html2canvas
+            const chartElement = captureRef.current;
+            if (!chartElement) {
+              alert('Chart not found');
+              return;
+            }
+
+            // Import html2canvas dynamically
+            import('html2canvas').then(({ default: html2canvas }) => {
+              html2canvas(chartElement, {
+                backgroundColor: '#ffffff',
+                scale: 2
+              }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = `${title.replace(/[^a-z0-9]/gi, '_')}_chart.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+              });
+            }).catch(() => {
+              alert('Unable to download chart. Please try again.');
+            });
+          }}
           style={{
             backgroundColor: '#2E7D32',
             color: '#ffffff',
             border: 'none',
             lineHeight: 1,
-            height: 36,
+            height: 42,
             display: 'inline-flex',
             alignItems: 'center',
             justifyContent: 'center',
-            boxShadow: '0 0 0 1px rgba(255,255,255,0.06) inset',
-            paddingLeft: 12,
-            paddingRight: 12,
+            gap: 8,
+            paddingLeft: 20,
+            paddingRight: 20,
+            borderRadius: 8,
+            fontSize: 14,
+            fontWeight: 500,
+            cursor: 'pointer',
+            transition: 'all 0.2s ease',
+            boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
+          }}
+          onMouseOver={(e) => {
+            e.currentTarget.style.backgroundColor = '#1B5E20';
+            e.currentTarget.style.boxShadow = '0 4px 8px rgba(0,0,0,0.15)';
+          }}
+          onMouseOut={(e) => {
+            e.currentTarget.style.backgroundColor = '#2E7D32';
+            e.currentTarget.style.boxShadow = '0 2px 4px rgba(0,0,0,0.1)';
           }}
           aria-label="Download figure"
         >
-          <span style={{ display: 'inline-flex', alignItems: 'center', marginRight: 6 }}>
-            <Download className="w-4 h-4" style={{ display: 'inline-block', verticalAlign: 'middle' }} />
-          </span>
-          <span style={{ display: 'inline-block', verticalAlign: 'middle' }}>Download Figure</span>
+          <Download className="w-4 h-4" />
+          <span>Download Figure</span>
         </button>
       </div>
     </div>

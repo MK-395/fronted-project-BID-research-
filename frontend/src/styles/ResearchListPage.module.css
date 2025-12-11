@@ -10,16 +10,12 @@
   margin: 0 auto;
   padding: 0 2rem;
   display: grid;
-  grid-template-columns: 280px 1fr;
-  gap: 2rem;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
 }
 
 /* Sidebar Styles */
-.sidebar {
-  position: sticky;
-  top: 5rem;
-  height: fit-content;
-}
+
 
 .filterCard {
   background: white;
@@ -246,7 +242,7 @@
   .mainContent {
     grid-template-columns: 1fr;
   }
-  
+
   .sidebar {
     position: static;
   }
@@ -256,11 +252,11 @@
   .container {
     padding: 1rem 0;
   }
-  
+
   .mainContent {
     padding: 0 1rem;
   }
-  
+
   .researchGrid {
     display: flex;
     overflow-x: auto;
@@ -269,19 +265,22 @@
     scroll-behavior: smooth;
     gap: 1rem;
     -webkit-overflow-scrolling: touch;
-    scrollbar-width: none; /* Firefox */
-    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none;
+    /* Firefox */
+    -ms-overflow-style: none;
+    /* IE and Edge */
     padding: 0.5rem 0;
     margin: 0 -1rem;
     padding-left: 1rem;
     padding-right: 1rem;
   }
-  
+
   .researchGrid::-webkit-scrollbar {
-    display: none; /* Chrome, Safari, Opera */
+    display: none;
+    /* Chrome, Safari, Opera */
   }
-  
-  .researchGrid > * {
+
+  .researchGrid>* {
     flex: 0 0 85%;
     max-width: 85%;
     scroll-snap-align: center;

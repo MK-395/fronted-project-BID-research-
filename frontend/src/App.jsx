@@ -7,8 +7,10 @@ import { HomePage } from "./pages/HomePageNew";
 import { ResearchListPage } from "./pages/ResearchListPageNew";
 import { ResearchDetailPage } from "./pages/ResearchDetailPageNew";
 import { LoginPage } from "./pages/LoginPageNew";
-import { AdminLoginPage } from "./pages/AdminLoginPage";
+import { AdminLoginPage } from "./pages/AdminLoginPageNew";
+import { AuthorLoginPage } from "./pages/AuthorLoginPage";
 import { AdminDashboard } from "./pages/AdminDashboardNew";
+import { AuthorDashboardNew } from "./pages/AuthorDashboardNew";
 import { UserProfilePage } from "./pages/UserProfilePage";
 
 export default function App() {
@@ -24,6 +26,7 @@ export default function App() {
               <Route path="/research/:id" element={<ResearchDetailPage />} />
               <Route path="/login" element={<LoginPage />} />
               <Route path="/admin-login" element={<AdminLoginPage />} />
+              <Route path="/author-login" element={<AuthorLoginPage />} />
               <Route
                 path="/profile"
                 element={
@@ -32,12 +35,8 @@ export default function App() {
                   </ProtectedRoute>
                 }
               />
-              <Route
-                path="/admin"
-                element={
-                  <AdminDashboard />
-                }
-              />
+              <Route path="/admin" element={<AdminDashboard />} />
+              <Route path="/author-dashboard" element={<AuthorDashboardNew />} />
             </Routes>
           </div>
           <Footer />

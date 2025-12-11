@@ -45,24 +45,8 @@ export function Footer() {
               Admin Panel
             </Link>
             <Link to="/login" className={styles.footerLink}>
-              Login
+              Auther Login
             </Link>
-          </div>
-
-          <div className={styles.footerSection}>
-            <h3>Resources</h3>
-            <a href="#" className={styles.footerLink}>
-              Documentation
-            </a>
-            <a href="#" className={styles.footerLink}>
-              API Reference
-            </a>
-            <a href="#" className={styles.footerLink}>
-              Support Center
-            </a>
-            <a href="#" className={styles.footerLink}>
-              Community
-            </a>
           </div>
 
           <div className={styles.footerSection}>
@@ -106,7 +90,7 @@ export function Footer() {
         </div>
 
         <div className={styles.footerBottom}>
-          <p>© 2024 Biology in Data. All rights reserved. Built with passion for scientific discovery.</p>
+          <p>© 2025 Biology in Data. All rights reserved. Built with passion for scientific discovery.</p>
         </div>
       </div>
     </footer>

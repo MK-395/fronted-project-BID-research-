@@ -12,6 +12,10 @@ export function ResearchCard({
   category,
   tags,
 }) {
+  authors = authors || [];
+  tags = tags || [];
+  category = category || '-';
+  year = year || '';
   const getCategoryClass = (cat) => {
     switch (cat) {
       case "genetics":

@@ -27,12 +27,15 @@ export function AdminLoginPage() {
     setIsLoading(true);
 
     try {
-      // Call backend login — it will verify admin role
+      const isAdminEmail = email.trim().toLowerCase() === "admin@biodata.com";
+      if (!isAdminEmail) {
+        setError("Only admin@biodata.com can access the admin portal.");
+        return;
+      }
+
       const success = await login(email, password);
-      if (success) {
-        navigate("/admin");
-      } else {
-        setError("Invalid admin credentials. Please try again.");
+      if (!success) {
+        setError("Invalid admin credentials or access denied.");
       }
     } catch (err) {
       setError("An error occurred. Please try again.");

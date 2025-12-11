@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Activity Log Endpoint</title>
+</head>
+<body>
+    <h1>Test Activity Log API</h1>
+    <button onclick="testEndpoint()">Test /api/changelog/activity</button>
+    <pre id="result"></pre>
+
+    <script>
+        async function testEndpoint() {
+            const token = prompt('Enter admin token (user ID):');
+            if (!token) return;
+
+            try {
+                const response = await fetch('http://localhost:5100/api/changelog/activity', {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+                
+                const data = await response.json();
+                document.getElementById('result').textContent = JSON.stringify(data, null, 2);
+            } catch (error) {
+                document.getElementById('result').textContent = 'Error: ' + error.message;
+            }
+        }
+    </script>
+</body>
+</html>

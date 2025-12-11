@@ -9,28 +9,18 @@ const researchSchema = mongoose.Schema({
         type: [String],
         required: true,
     },
-    year: {
-        type: Number,
-        required: true,
-    },
     abstract: {
         type: String,
         required: true,
     },
-    category: {
-        type: String,
-        required: true,
-    },
+
     tags: {
         type: [String],
         default: [],
     },
-    chartData: {
-        type: Object, // Flexible to store different chart configurations
-        default: null,
-    },
-    chartJson: {
-        type: Object, // Keeping both for compatibility if needed, or just use one
+    chartId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'ResearchChart',
         default: null,
     },
     user: {
@@ -42,6 +32,6 @@ const researchSchema = mongoose.Schema({
     timestamps: true,
 });
 
-const Research = mongoose.model('Research', researchSchema);
+const Research = mongoose.model('Research', researchSchema, 'researchcollection');
 
 module.exports = Research;

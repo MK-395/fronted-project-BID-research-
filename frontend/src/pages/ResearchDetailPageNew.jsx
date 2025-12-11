@@ -6,6 +6,8 @@ import { useAuth } from "../contexts/AuthContext";
 import { useState, useEffect } from "react";
 import styles from "../styles/pages.module.css";
 
+import { getResearchById } from "../lib/api";
+
 export function ResearchDetailPage() {
   const { id } = useParams();
   const { isAuthenticated } = useAuth();
@@ -16,12 +18,10 @@ export function ResearchDetailPage() {
   useEffect(() => {
     const fetchResearch = async () => {
       try {
-        const response = await fetch(`http://localhost:4000/api/research/${id}`);
-        if (response.ok) {
-          const data = await response.json();
+        const data = await getResearchById(id);
+        if (data) {
           setResearch(data);
         } else {
-          // Fallback to mock if not found (or handle error)
           console.error("Research not found in API");
           setResearch(mockResearch.find((r) => r.id === id));
         }
@@ -101,7 +101,7 @@ export function ResearchDetailPage() {
                 <Bookmark size={16} fill={isSaved ? "currentColor" : "none"} />
                 {isSaved ? "Saved" : "Save"}
               </button>
-              
+
               <div className={`${styles.categoryBadge} ${getCategoryClass(research.category)}`}>
                 {research.category}
               </div>

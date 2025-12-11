@@ -1,52 +1,56 @@
-/* Navbar Styles */
+/* Navbar Styles - Professional Clean Design */
 .navbar {
-  background: #E7F5E8;
-  backdrop-filter: blur(20px);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
   position: sticky;
   top: 0;
   z-index: 50;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-  transition: all var(--transition-base);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.navbarScrolled {
+  background: #ffffff;
+}
+
+.navbarScrolled {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.06);
+  border-bottom-color: #cbd5e1;
 }
 
 .navContainer {
-  max-width: 1280px;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 0 2.5rem;
+  padding: 0 2rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  height: 4.5rem;
+  height: 4rem;
 }
 
 .navLogo {
   display: flex;
   align-items: center;
-  gap: 0.875rem;
+  gap: 0.75rem;
   text-decoration: none;
-  color: var(--text-primary);
-  font-size: 1.5rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  transition: all var(--transition-base);
-  position: relative;
+  color: #0f172a;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  transition: all 0.2s ease;
 }
 
 .navLogo:hover {
-  color: var(--deep-forest);
-  transform: translateY(-2px);
+  color: #146B34;
 }
 
 .navLogoIcon {
-  width: 2.25rem;
-  height: 2.25rem;
-  color: var(--deep-forest);
-  transition: all var(--transition-base);
-}
-
-.navLogo:hover .navLogoIcon {
-  transform: rotate(12deg) scale(1.1);
+  width: 1.75rem;
+  height: 1.75rem;
+  color: #0E8A49;
+  transition: all 0.2s ease;
 }
 
 .navLinks {
@@ -57,45 +61,24 @@
 
 .navLink {
   text-decoration: none;
-  color: var(--text-secondary);
+  color: #475569;
   font-weight: 500;
-  padding: 0.625rem 1.25rem;
-  border-radius: 0.5rem;
-  transition: all var(--transition-base);
-  position: relative;
-  letter-spacing: -0.01em;
-}
-
-.navLink::before {
-  content: '';
-  position: absolute;
-  bottom: 0.5rem;
-  left: 50%;
-  width: 0;
-  height: 2px;
-  background: var(--deep-forest);
-  transform: translateX(-50%);
-  transition: width var(--transition-base);
-  border-radius: 2px;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  font-size: 0.9375rem;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
 .navLink:hover {
-  color: var(--deep-forest);
-  background: rgba(27, 127, 55, 0.08);
-}
-
-.navLink:hover::before {
-  width: 50%;
+  color: #146B34;
+  background: #D9F2E2;
 }
 
 .navLinkActive {
-  color: var(--deep-forest);
-  background: rgba(27, 127, 55, 0.15);
+  color: #146B34;
+  background: #D9F2E2;
   font-weight: 600;
-}
-
-.navLinkActive::before {
-  width: 50%;
 }
 
 .userMenu {
@@ -141,20 +124,19 @@
   align-items: center;
   gap: 0.5rem;
   text-decoration: none;
-  color: white;
-  background: var(--deep-forest);
-  padding: 0.625rem 1.5rem;
-  border-radius: 0.5rem;
+  color: #ffffff;
+  background: #146B34;
+  padding: 0.5rem 1.25rem;
+  border-radius: 6px;
   font-weight: 600;
-  transition: all var(--transition-base);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  transition: all 0.2s ease;
   margin-left: 0.5rem;
-  box-shadow: 0 4px 12px rgba(27, 127, 55, 0.3);
+  font-size: 0.9375rem;
 }
 
 .loginLink:hover {
-  background: var(--forest-dark);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(27, 127, 55, 0.4);
+  background: #0E8A49;
 }
 
 .adminLoginLink {
@@ -162,21 +144,21 @@
   align-items: center;
   gap: 0.5rem;
   text-decoration: none;
-  color: var(--deep-forest);
-  background: white;
-  padding: 0.625rem 1.5rem;
-  border-radius: 0.5rem;
+  color: #146B34;
+  background: transparent;
+  padding: 0.5rem 1.25rem;
+  border-radius: 6px;
   font-weight: 600;
-  transition: all var(--transition-base);
-  border: 2px solid var(--deep-forest);
-  box-shadow: 0 2px 8px rgba(27, 127, 55, 0.2);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  transition: all 0.2s ease;
+  border: 1px solid #e2e8f0;
+  font-size: 0.9375rem;
 }
 
 .adminLoginLink:hover {
-  background: var(--deep-forest);
-  color: white;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(27, 127, 55, 0.3);
+  background: #F8FAF9;
+  border-color: #146B34;
+  color: #0E8A49;
 }
 
 .navButton {
@@ -204,30 +186,33 @@
 
 .searchInput {
   width: 100%;
-  padding: 1rem 1rem 1rem 3rem;
-  border: 2px solid var(--border);
-  border-radius: 0.875rem;
+  padding: 0.875rem 1rem 0.875rem 2.75rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
   font-size: 1rem;
-  background: white;
-  transition: all var(--transition-base);
-  box-shadow: var(--shadow-sm);
-  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 400;
+  background: #ffffff;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.04);
+  color: #0f172a;
 }
 
 .searchInput:focus {
   outline: none;
-  border-color: var(--eco-green);
-  box-shadow: 0 0 0 4px rgba(76, 189, 106, 0.15), var(--shadow-md);
+  border-color: #146B34;
+  box-shadow: 0 8px 20px rgba(20, 107, 52, 0.12), 0 4px 8px rgba(20, 107, 52, 0.08), 0 0 0 3px rgba(20, 107, 52, 0.1);
+  transform: translateY(-1px);
 }
 
 .searchIcon {
   position: absolute;
-  left: 1rem;
+  left: 0.875rem;
   top: 50%;
   transform: translateY(-50%);
-  color: #8899a6;
-  width: 1.25rem;
-  height: 1.25rem;
+  color: #94a3b8;
+  width: 1.125rem;
+  height: 1.125rem;
 }
 
 /* CategoryChips Styles */
@@ -245,6 +230,7 @@
   background: white;
   color: var(--text-secondary);
   font-weight: 600;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   cursor: pointer;
   transition: all var(--transition-base);
   box-shadow: var(--shadow-xs);
@@ -301,44 +287,29 @@
   }
 }
 
-/* ResearchCard Styles */
+/* ResearchCard Styles - Clean Professional Design */
 .researchCard {
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 0.875rem;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
   padding: 1.5rem;
-  transition: all var(--transition-base);
-  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
   cursor: pointer;
   height: 100%;
-  min-height: 420px;
+  min-height: 380px;
   display: flex;
   flex-direction: column;
   position: relative;
-  overflow: hidden;
-}
-
-.researchCard::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, var(--deep-forest), var(--eco-green));
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform var(--transition-base);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  opacity: 0;
+  animation: fadeInUp 0.6s ease-out forwards;
 }
 
 .researchCard:hover {
   transform: translateY(-6px);
-  box-shadow: var(--shadow-lg);
-  border-color: var(--eco-green);
-}
-
-.researchCard:hover::before {
-  transform: scaleX(1);
+  box-shadow: 0 12px 24px rgba(20, 107, 52, 0.12), 0 4px 8px rgba(20, 107, 52, 0.08);
+  border-color: #146B34;
 }
 
 .researchCardHeader {
@@ -350,35 +321,38 @@
 
 .researchCategory {
   display: inline-block;
-  padding: 0.5rem 1rem;
-  border-radius: 0.5rem;
-  font-size: 0.8125rem;
-  font-weight: 700;
-  background: linear-gradient(135deg, var(--deep-forest), var(--eco-green));
-  color: white;
+  padding: 0.375rem 0.75rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: #D9F2E2;
+  color: #146B34;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  box-shadow: 0 2px 8px rgba(27, 127, 55, 0.3);
+  border: 1px solid #D9F2E2;
 }
 
 .categoryGenetics,
 .categoryMicrobiology,
 .categoryEcology {
-  background: #2E7D32;
-  color: white;
+  background: #D9F2E2;
+  color: #146B34;
+  border: 1px solid #D9F2E2;
 }
 
 .researchYear {
-  color: #8899a6;
-  font-size: 0.875rem;
+  color: #64748b;
+  font-size: 0.8125rem;
+  font-weight: 500;
 }
 
 .researchTitle {
-  color: var(--text-primary);
+  color: #1F2937;
   font-size: 1.125rem;
-  font-weight: 700;
+  font-weight: 600;
   margin-bottom: 0.75rem;
   line-height: 1.5;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -388,9 +362,11 @@
 }
 
 .researchAbstract {
-  color: var(--text-secondary);
+  color: #475569;
   font-size: 0.875rem;
   line-height: 1.6;
+  font-weight: 400;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   margin-bottom: 1rem;
   flex-grow: 1;
   display: -webkit-box;
@@ -401,13 +377,14 @@
 }
 
 .researchFooter {
-  border-top: 1px solid var(--border);
+  border-top: 1px solid #e2e8f0;
   padding-top: 1rem;
+  margin-top: auto;
 }
 
 .researchAuthors {
-  color: var(--text-secondary);
-  font-size: 0.875rem;
+  color: #64748b;
+  font-size: 0.8125rem;
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -422,32 +399,27 @@
 }
 
 .researchTag {
-  padding: 0.25rem 0.75rem;
-  background: var(--green-50);
-  color: var(--deep-forest);
-  border-radius: 0.5rem;
+  padding: 0.25rem 0.625rem;
+  background: #f8fafc;
+  color: #475569;
+  border-radius: 4px;
   font-size: 0.75rem;
-  font-weight: 600;
-  border: 1px solid var(--eco-green);
+  font-weight: 500;
+  border: 1px solid #e2e8f0;
 }
 
-/* Footer Styles */
+/* Footer Styles - Professional Clean Design */
 .footer {
-  /* Reuse the main island artwork with a dark overlay so the end of the
-     page feels intentional and immersive. */
-  background:
-    linear-gradient(to top, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.88)),
-    url("../assets/hero-floating-island.png");
-  background-size: cover;
-  background-position: center bottom;
-  background-repeat: no-repeat;
-  color: white;
+  background: #1e293b;
+  color: #cbd5e1;
   padding: 3rem 0 1.5rem;
-  margin-top: 4rem;
+  margin-top: 5rem;
+  border-top: 1px solid #e2e8f0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
 .footerContainer {
-  max-width: 1280px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 2.5rem 2rem 1.5rem;
 }
@@ -456,36 +428,42 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 2.5rem;
-  margin-bottom: 2.25rem;
+  margin-bottom: 2rem;
   align-items: flex-start;
 }
 
 .footerSection h3 {
-  color: white;
-  margin-bottom: 1.1rem;
-  font-size: 1.1rem;
+  color: #ffffff;
+  margin-bottom: 1rem;
+  font-size: 1rem;
+  font-weight: 600;
   letter-spacing: -0.01em;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
 .footerLink {
   display: block;
-  color: #aeb8c4;
+  color: #94a3b8;
   text-decoration: none;
-  margin-bottom: 0.55rem;
-  font-size: 0.95rem;
-  transition: color 0.18s ease;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 400;
+  transition: color 0.2s ease;
 }
 
 .footerLink:hover {
-  color: #e5f7eb;
+  color: #ffffff;
 }
 
 .footerBottom {
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
   padding-top: 1.5rem;
   text-align: center;
-  color: #9aa6b5;
-  font-size: 0.9rem;
+  color: #94a3b8;
+  font-size: 0.875rem;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 400;
 }
 
 /* Loading Spinner */
@@ -535,6 +513,17 @@
   from {
     opacity: 0;
     transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
   }
   to {
     opacity: 1;

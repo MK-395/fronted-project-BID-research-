@@ -38,29 +38,16 @@ export function AuthProvider({ children }) {
     }
   }, [user]);
 
-  const login = async (email, password) => {
+  const login = async (email, password, role = null) => {
     try {
-      // Frontend demo fallback: allow the hard-coded admin credentials even
-      // if there is no backend running or it does not have this user.
-      if (email === 'admin@biodata.com' && password === 'admin123') {
-        const demoUser = {
-          name: 'Admin',
-          email,
-          role: 'admin',
-          isAdmin: true,
-        };
-        localStorage.setItem('token', 'demo-admin-token');
-        setUser(demoUser);
-        return true;
-      }
-
-      const res = await api.login(email, password);
-      // expected { token, user }
+      const res = await api.login(email, password, role);
+      // expected { token, user { role: 'admin' | 'author' } }
+      
       if (res?.token) {
         localStorage.setItem('token', res.token);
       }
       if (res?.user) {
-        const u = { ...res.user, role: res.user.role || 'user' };
+        const u = { ...res.user, role: res.user.role };
         setUser(u);
         return true;
       }
@@ -99,7 +86,8 @@ export function AuthProvider({ children }) {
         register,
         logout,
         isAuthenticated: !!user,
-        isAdmin: user?.isAdmin || user?.role === "admin",
+        isAdmin: !!(user && user.role === 'admin'),
+        isAuthor: !!(user && user.role === 'author'),
       }}
     >
       {children}

@@ -1,20 +1,19 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { SearchBar } from "../components/SearchBarNew";
-import { CategoryChips } from "../components/CategoryChipsNew";
 import { ResearchCard } from "../components/ResearchCardNew";
-import { categories } from "../lib/mockData";
 import { TrendingUp, Database, Users, ArrowRight, Microscope } from "lucide-react";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, LineChart, Line } from "recharts";
 import styles from "../styles/HomePage.module.css";
 
 export function HomePage() {
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("all");
 
   const [researchList, setResearchList] = useState([]);
+  const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
 
+  // Fetch Research
   useEffect(() => {
     fetch("http://localhost:4000/api/research")
       .then((res) => res.json())
@@ -26,9 +25,37 @@ export function HomePage() {
         console.error("Error fetching research:", err);
         setLoading(false);
       });
+
+    // Fetch Categories
+    fetch("http://localhost:4000/api/categories")
+        .then(res => res.json())
+        .then(data => {
+            if (Array.isArray(data)) {
+                 // Initialize chips with "All" + fetched categories
+                 // But wait, CategoryChips likely takes a simple array. 
+                 // We will adapt the data format.
+                 // The component expects { id: 'all', label: 'All Research' } format or similar?
+                 // Let's check mockData structure but assuming standard array of strings or objects.
+                 // Actually looking at line 127: categories={categories}.
+                 // references `../lib/mockData`.
+                 setCategories(data);
+            }
+        })
+        .catch(err => console.error("Error fetching categories", err));
   }, []);
 
-  // Filter research based on search query and selected category
+  // Adapt fetched categories for chips
+  // Assuming CategoryChips expects array of objects with id/label or just strings?
+  // Let's look at `../lib/mockData` or usage. 
+  // Usage: <CategoryChips categories={categories} ... />
+  // I'll assume I should format it to match what CategoryChips expects.
+  // For now let's just create the list for the chips.
+  // const categoryChipsData = [
+  //     { id: 'all', label: 'All Research' },
+  //     ...categories.map(cat => ({ id: cat.name, label: cat.name })) // Assuming Name is what we want
+  // ];
+
+  // Filter research based on search query
   const filteredResearch = researchList.filter((research) => {
     const matchesSearch =
       searchQuery === "" ||
@@ -41,10 +68,7 @@ export function HomePage() {
         tag.toLowerCase().includes(searchQuery.toLowerCase())
       );
 
-    const matchesCategory =
-      selectedCategory === "all" || research.category === selectedCategory;
-
-    return matchesSearch && matchesCategory;
+    return matchesSearch;
   });
 
   // Show only 3 cards initially on home page
@@ -60,13 +84,11 @@ export function HomePage() {
   ];
 
   // Data for stats section chart
-  const categoryDistributionData = [
-    { category: 'Genetics', count: 245 },
-    { category: 'Ecology', count: 198 },
-    { category: 'Microbiology', count: 186 },
-    { category: 'Neuroscience', count: 167 },
-    { category: 'Other', count: 449 },
-  ];
+  const categoryDistributionData = categories.map(cat => {
+      // Calculate count from researchList
+      const count = researchList.filter(r => r.category === cat.name).length;
+      return { category: cat.name, count };
+  });
 
   const heroHighlights = [
     { label: "Peer-reviewed papers", value: "1.2K+" },
@@ -78,17 +100,23 @@ export function HomePage() {
     <div className={styles.container}>
       {/* Hero Section */}
       <section className={styles.hero}>
+        {/* Subtle Scientific Accent Visuals */}
+        <div className={styles.scientificAccents}>
+          <div className={styles.dnaStrand}></div>
+          <div className={styles.proteinStructure}></div>
+          <div className={styles.bioNetwork}></div>
+        </div>
         <div className={styles.heroContent}>
           <div className={styles.heroBadge}>
             <span className={styles.heroBadgeDot} />
-            Immersive bio-data storytelling
+            The Future of Biological Research—Powered by Data
           </div>
           <h1 className={styles.heroTitle}>
             Biology Research Database
           </h1>
           <p className={styles.heroSubtitle}>
             Explore cutting-edge biological research, data visualizations, and scientific discoveries 
-            from leading researchers worldwide.
+            from leading researchers worldwide. Discover insights that drive innovation.
           </p>
           
           <div className={styles.searchContainer}>
@@ -120,15 +148,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Category Filter Section */}
-      <section className={styles.categorySection}>
-        <h2 className={styles.categoryTitle}>Browse by Category</h2>
-        <CategoryChips
-          categories={categories}
-          selectedCategory={selectedCategory}
-          onSelectCategory={setSelectedCategory}
-        />
-      </section>
+
 
       {/* About Section */}
       <section id="about" className={styles.aboutSection}>
@@ -173,22 +193,25 @@ export function HomePage() {
           <div className={styles.statsContent}>
             <div className={styles.statsGrid}>
               <div className={styles.statCard}>
-                <Database size={48} color="#2E7D32" style={{ margin: "0 auto 1rem" }} />
+                <Database size={48} color="#0E8A49" style={{ margin: "0 auto 1rem" }} />
                 <div className={styles.statNumber}>1,245</div>
                 <div className={styles.statLabel}>Research Papers</div>
               </div>
               <div className={styles.statCard}>
-                <Users size={48} color="#66BB6A" style={{ margin: "0 auto 1rem" }} />
-                <div className={styles.statNumber}>850+</div>
+                <Users size={48} color="#146B34" style={{ margin: "0 auto 1rem" }} />
+                <div className={styles.statNumber}>{
+                    // Count unique authors
+                    new Set(researchList.flatMap(r => r.authors)).size
+                }+</div>
                 <div className={styles.statLabel}>Contributors</div>
               </div>
               <div className={styles.statCard}>
-                <Microscope size={48} color="#2E7D32" style={{ margin: "0 auto 1rem" }} />
-                <div className={styles.statNumber}>15</div>
+                <Microscope size={48} color="#0E8A49" style={{ margin: "0 auto 1rem" }} />
+                <div className={styles.statNumber}>{categories.length}</div>
                 <div className={styles.statLabel}>Research Categories</div>
               </div>
               <div className={styles.statCard}>
-                <TrendingUp size={48} color="#66BB6A" style={{ margin: "0 auto 1rem" }} />
+                <TrendingUp size={48} color="#146B34" style={{ margin: "0 auto 1rem" }} />
                 <div className={styles.statNumber}>98%</div>
                 <div className={styles.statLabel}>Citation Rate</div>
               </div>

@@ -3,6 +3,7 @@ import { SearchBar } from "../components/SearchBarNew";
 import { ResearchCard } from "../components/ResearchCardNew";
 import { categories } from "../lib/mockData";
 import api from "../lib/api";
+import { useAuth } from "../contexts/AuthContext";
 import { Filter, Grid, List } from "lucide-react";
 import styles from "../styles/ResearchListPage.module.css";
 
@@ -12,11 +13,14 @@ export function ResearchListPage() {
   const [viewMode, setViewMode] = useState("grid");
   const [researchList, setResearchList] = useState([]);
   const [loading, setLoading] = useState(true);
+  const { isAuthenticated, isAdmin } = useAuth();
 
   useEffect(() => {
     (async () => {
       try {
-        const data = await api.listResearch();
+        // If logged in as an author (non-admin), only fetch their own research
+        const mine = isAuthenticated && !isAdmin;
+        const data = await api.listResearch(mine);
         setResearchList(data);
       } catch (err) {
         console.error("Error fetching research:", err);
@@ -24,7 +28,7 @@ export function ResearchListPage() {
         setLoading(false);
       }
     })();
-  }, []);
+  }, [isAuthenticated, isAdmin]);
 
   const filteredResearch = researchList.filter((research) => {
     const matchesSearch =
@@ -46,48 +50,7 @@ export function ResearchListPage() {
   return (
     <div className={styles.container}>
       <div className={styles.mainContent}>
-        {/* Sidebar */}
-        <aside className={styles.sidebar}>
-          <div className={styles.filterCard}>
-            <div className={styles.filterHeader}>
-              <Filter className={styles.filterIcon} size={20} />
-              <span>Filters</span>
-            </div>
-
-            {/* Category Filters */}
-            <div className={styles.filterSection}>
-              <h4 className={styles.filterTitle}>Categories</h4>
-              <div className={styles.categoryList}>
-                {categories.map((category) => (
-                  <button
-                    key={category.id}
-                    onClick={() => setSelectedCategory(category.id)}
-                    className={`${styles.categoryButton} ${
-                      selectedCategory === category.id
-                        ? styles.categoryButtonActive
-                        : ""
-                    }`}
-                  >
-                    <span>{category.name}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Year Filter */}
-            <div className={styles.filterSection}>
-              <h4 className={styles.filterTitle}>Year</h4>
-              <label className={styles.checkboxLabel}>
-                <input type="checkbox" />
-                <span>2024</span>
-              </label>
-              <label className={styles.checkboxLabel}>
-                <input type="checkbox" />
-                <span>2023</span>
-              </label>
-            </div>
-          </div>
-        </aside>
+        {/* Sidebar filters removed — main content takes full width */}
 
         {/* Main Content */}
         <main className={styles.contentArea}>
